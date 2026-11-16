@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{F2070305-3465-49AE-9A9A-E447194E4E43}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CantinaOnline.API", "src\CantinaOnline.API\CantinaOnline.API.csproj", "{5DD39ACD-10FE-4FB1-B087-49857ADC92D5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CantinaOnline.Application", "src\CantinaOnline.Application\CantinaOnline.Application.csproj", "{0474752D-6907-4417-A3DD-CF5950F531A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CantinaOnline.Domain", "src\CantinaOnline.Domain\CantinaOnline.Domain.csproj", "{C73E67A5-A8E7-48F6-8B92-63886749DDD8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CantinaOnline.Infrastructure", "src\CantinaOnline.Infrastructure\CantinaOnline.Infrastructure.csproj", "{1D513F70-B7B4-40D2-A206-9DDF92D8F5A3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{21900DF6-9F21-4180-BB79-FF4A60ABF2D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CantinaOnline.UnitTests", "tests\CantinaOnline.UnitTests\CantinaOnline.UnitTests.csproj", "{7C0AE7CD-833E-4731-A6AC-CF6C1E45658B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5DD39ACD-10FE-4FB1-B087-49857ADC92D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DD39ACD-10FE-4FB1-B087-49857ADC92D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DD39ACD-10FE-4FB1-B087-49857ADC92D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DD39ACD-10FE-4FB1-B087-49857ADC92D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0474752D-6907-4417-A3DD-CF5950F531A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0474752D-6907-4417-A3DD-CF5950F531A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0474752D-6907-4417-A3DD-CF5950F531A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0474752D-6907-4417-A3DD-CF5950F531A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C73E67A5-A8E7-48F6-8B92-63886749DDD8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C73E67A5-A8E7-48F6-8B92-63886749DDD8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C73E67A5-A8E7-48F6-8B92-63886749DDD8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C73E67A5-A8E7-48F6-8B92-63886749DDD8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D513F70-B7B4-40D2-A206-9DDF92D8F5A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D513F70-B7B4-40D2-A206-9DDF92D8F5A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D513F70-B7B4-40D2-A206-9DDF92D8F5A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D513F70-B7B4-40D2-A206-9DDF92D8F5A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C0AE7CD-833E-4731-A6AC-CF6C1E45658B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C0AE7CD-833E-4731-A6AC-CF6C1E45658B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C0AE7CD-833E-4731-A6AC-CF6C1E45658B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C0AE7CD-833E-4731-A6AC-CF6C1E45658B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5DD39ACD-10FE-4FB1-B087-49857ADC92D5} = {F2070305-3465-49AE-9A9A-E447194E4E43}
+		{0474752D-6907-4417-A3DD-CF5950F531A2} = {F2070305-3465-49AE-9A9A-E447194E4E43}
+		{C73E67A5-A8E7-48F6-8B92-63886749DDD8} = {F2070305-3465-49AE-9A9A-E447194E4E43}
+		{1D513F70-B7B4-40D2-A206-9DDF92D8F5A3} = {F2070305-3465-49AE-9A9A-E447194E4E43}
+		{7C0AE7CD-833E-4731-A6AC-CF6C1E45658B} = {21900DF6-9F21-4180-BB79-FF4A60ABF2D0}
+	EndGlobalSection
+EndGlobal
