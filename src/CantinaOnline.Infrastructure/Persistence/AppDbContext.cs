@@ -1,9 +1,10 @@
 using CantinaOnline.Domain.Entities;
+using CantinaOnline.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace CantinaOnline.Infrastructure.Persistence;
 
-public class AppDbContext : DbContext
+public class AppDbContext : DbContext, IUnitOfWork
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -14,7 +15,6 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Carrega todas as classes IEntityTypeConfiguration<T> deste assembly
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }

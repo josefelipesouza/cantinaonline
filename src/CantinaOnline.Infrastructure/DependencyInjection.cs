@@ -1,4 +1,6 @@
+using CantinaOnline.Domain.Interfaces;
 using CantinaOnline.Infrastructure.Persistence;
+using CantinaOnline.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +16,9 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("ConnectionStrings:Default não configurada.");
 
         services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
+
+        services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 
         return services;
     }
