@@ -37,6 +37,15 @@ public class GlobalExceptionHandler : IExceptionHandler
                     Detail = conflict.Message
                 };
                 break;
+            
+            case CredenciaisInvalidasException:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status401Unauthorized,
+                    Title = "Não autorizado",
+                    Detail = "E-mail ou senha inválidos."
+                };
+                break;    
 
             case ArgumentException argument:   // regras do domínio
                 problem = new ProblemDetails

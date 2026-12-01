@@ -27,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\CantinaOnline.Domain\CantinaOnline.Domain.csproj" />
     <ProjectReference Include="..\..\src\CantinaOnline.Application\CantinaOnline.Application.csproj" />
+    <ProjectReference Include="..\..\src\CantinaOnline.Infrastructure\CantinaOnline.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
