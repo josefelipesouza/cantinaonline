@@ -47,6 +47,24 @@ public class GlobalExceptionHandler : IExceptionHandler
                 };
                 break;    
 
+            case NotFoundException notFound:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status404NotFound,
+                    Title = "Não encontrado",
+                    Detail = notFound.Message
+                };
+                break;
+
+            case ForbiddenException forbidden:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status403Forbidden,
+                    Title = "Acesso negado",
+                    Detail = forbidden.Message
+                };
+                break;    
+
             case ArgumentException argument:   // regras do domínio
                 problem = new ProblemDetails
                 {
