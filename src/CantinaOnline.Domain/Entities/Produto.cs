@@ -37,4 +37,17 @@ public class Produto : Entity
         Disponivel = disponivel;
         MarcarAtualizado();
     }
+
+    public void Atualizar(Guid categoriaId, string nome, string? descricao, decimal preco)
+    {
+        if (categoriaId == Guid.Empty) throw new ArgumentException("Categoria é obrigatória.", nameof(categoriaId));
+        if (string.IsNullOrWhiteSpace(nome)) throw new ArgumentException("Nome é obrigatório.", nameof(nome));
+        if (preco <= 0) throw new ArgumentException("Preço deve ser maior que zero.", nameof(preco));
+
+        CategoriaId = categoriaId;
+        Nome = nome.Trim();
+        Descricao = descricao?.Trim() ?? string.Empty;
+        Preco = preco;
+        MarcarAtualizado();
+    }
 }

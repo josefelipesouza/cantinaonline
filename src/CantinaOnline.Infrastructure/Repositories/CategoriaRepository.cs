@@ -22,4 +22,7 @@ public class CategoriaRepository : ICategoriaRepository
 
     public async Task<IReadOnlyList<Categoria>> ListarAsync(CancellationToken cancellationToken = default)
         => await _db.Categorias.AsNoTracking().OrderBy(c => c.Nome).ToListAsync(cancellationToken);
+
+    public Task<bool> ExisteAsync(Guid id, CancellationToken cancellationToken = default)
+        => _db.Categorias.AnyAsync(c => c.Id == id, cancellationToken);    
 }
