@@ -36,4 +36,13 @@ public class EstabelecimentoRepository : IEstabelecimentoRepository
 
         return (itens, total);
     }
+
+    public async Task<IReadOnlyList<Estabelecimento>> ListarPorDonoAsync(
+        Guid idAdmin, CancellationToken cancellationToken = default)
+        => await _db.Estabelecimentos
+            .AsNoTracking()
+            .Where(e => e.IdAdmin == idAdmin)
+            .OrderBy(e => e.RazaoSocial)
+            .ThenBy(e => e.Id)
+            .ToListAsync(cancellationToken);
 }

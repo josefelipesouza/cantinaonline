@@ -4,6 +4,7 @@ using CantinaOnline.Application.Estabelecimentos;
 using CantinaOnline.Application.Estabelecimentos.Commands.CriarEstabelecimento;
 using CantinaOnline.Application.Estabelecimentos.Queries.ListarEstabelecimentos;
 using CantinaOnline.Application.Estabelecimentos.Queries.ObterEstabelecimento;
+using CantinaOnline.Application.Estabelecimentos.Queries.ListarMeusEstabelecimentos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -40,6 +41,14 @@ public class EstabelecimentosController : ControllerBase
         [FromQuery] int tamanhoPagina = 20,
         CancellationToken cancellationToken = default)
         => Ok(await _sender.Send(new ListarEstabelecimentosQuery(pagina, tamanhoPagina), cancellationToken));
+
+    [HttpGet("meus")]
+    [Authorize(Roles = Papeis.Comerciante)]
+    [ProducesResponseType(typeof(IReadOnlyList<EstabelecimentoDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<IActionResult> ListarMeus(CancellationToken cancellationToken)
+        => Ok(await _sender.Send(new ListarMeusEstabelecimentosQuery(), cancellationToken));    
 
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(EstabelecimentoDto), StatusCodes.Status200OK)]

@@ -10,4 +10,7 @@ public interface IEstabelecimentoRepository
 
     Task<(IReadOnlyList<Estabelecimento> Itens, int Total)> ListarAsync(
         int pagina, int tamanhoPagina, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Estabelecimento>> ListarPorDonoAsync(
+        Guid idAdmin, CancellationToken cancellationToken = default);    
 }
