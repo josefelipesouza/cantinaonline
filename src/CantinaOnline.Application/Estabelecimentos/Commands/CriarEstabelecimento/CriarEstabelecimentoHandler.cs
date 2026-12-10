@@ -27,7 +27,7 @@ public class CriarEstabelecimentoHandler : IRequestHandler<CriarEstabelecimentoC
         var idAdmin = _currentUser.Id
             ?? throw new ForbiddenException("Usuário não identificado.");
 
-        var cnpj = new string(request.Cnpj.Where(char.IsDigit).ToArray());
+        var cnpj = CnpjValidador.Normalizar(request.Cnpj);
 
         if (await _repository.CnpjExisteAsync(cnpj, cancellationToken))
             throw new ConflictException("Já existe um estabelecimento cadastrado com este CNPJ.");

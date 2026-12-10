@@ -1,4 +1,5 @@
 using FluentValidation;
+using CantinaOnline.Domain.ValueObjects;
 
 namespace CantinaOnline.Application.Estabelecimentos.Commands.CriarEstabelecimento;
 
@@ -13,7 +14,7 @@ public class CriarEstabelecimentoCommandValidator : AbstractValidator<CriarEstab
         RuleFor(x => x.Cnpj)
             .Cascade(CascadeMode.Stop)
             .NotEmpty().WithMessage("O CNPJ é obrigatório.")
-            .Must(cnpj => cnpj.Count(char.IsDigit) == 14).WithMessage("O CNPJ deve ter 14 dígitos.");
+            .Must(cnpj => CnpjValidador.EhValido(cnpj)).WithMessage("CNPJ inválido.");
 
         RuleFor(x => x.Estado)
             .Cascade(CascadeMode.Stop)

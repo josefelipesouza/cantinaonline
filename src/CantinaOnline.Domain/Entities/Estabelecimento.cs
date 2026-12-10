@@ -20,8 +20,8 @@ public class Estabelecimento : Entity
         if (idAdmin == Guid.Empty) throw new ArgumentException("Admin é obrigatório.", nameof(idAdmin));
         if (string.IsNullOrWhiteSpace(razaoSocial)) throw new ArgumentException("Razão social é obrigatória.", nameof(razaoSocial));
 
-        var cnpjLimpo = new string(cnpj.Where(char.IsDigit).ToArray());
-        if (cnpjLimpo.Length != 14) throw new ArgumentException("CNPJ deve ter 14 dígitos.", nameof(cnpj));
+        if (!CnpjValidador.EhValido(cnpj)) throw new ArgumentException("CNPJ inválido.", nameof(cnpj));
+        var cnpjLimpo = CnpjValidador.Normalizar(cnpj);
 
         IdAdmin = idAdmin;
         RazaoSocial = razaoSocial.Trim();

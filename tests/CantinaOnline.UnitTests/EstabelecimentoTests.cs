@@ -7,14 +7,14 @@ namespace CantinaOnline.UnitTests;
 public class EstabelecimentoTests
 {
     private static Estabelecimento Criar() =>
-        new(Guid.NewGuid(), "Cantina do Zé LTDA", "12.345.678/0001-90",
+        new(Guid.NewGuid(), "Cantina do Zé LTDA", "12345678000195",
             new Endereco("MG", "Santa Rita do Sapucaí", -22.25, -45.70));
 
     [Fact]
     public void Criar_ComCnpjValido_DeveNormalizarApenasDigitos()
     {
         var e = Criar();
-        e.Cnpj.Should().Be("12345678000190");
+        e.Cnpj.Should().Be("12345678000195");
     }
 
     [Fact]
