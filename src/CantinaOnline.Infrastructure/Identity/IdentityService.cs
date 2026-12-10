@@ -59,4 +59,16 @@ public class IdentityService : IIdentityService
 
         return new UsuarioAutenticado(usuario.Id, usuario.Email!, papeis.ToList());
     }
+
+        public async Task<UsuarioAutenticado?> ObterAutenticadoAsync(
+        Guid id, CancellationToken cancellationToken = default)
+    {
+        var usuario = await _userManager.FindByIdAsync(id.ToString());
+        if (usuario is null)
+            return null;
+
+        var papeis = await _userManager.GetRolesAsync(usuario);
+
+        return new UsuarioAutenticado(usuario.Id, usuario.Email!, papeis.ToList());
+    }
 }

@@ -46,7 +46,8 @@ public static class DependencyInjection
                 configuration["Jwt:Issuer"] ?? "CantinaOnline",
                 configuration["Jwt:Audience"] ?? "CantinaOnline.Clientes",
                 chave,
-                int.TryParse(configuration["Jwt:ExpiraEmMinutos"], out var minutos) ? minutos : 60);
+                int.TryParse(configuration["Jwt:ExpiraEmMinutos"], out var minutos) ? minutos : 15,
+                int.TryParse(configuration["Jwt:RefreshExpiraEmDias"], out var dias) ? dias : 7);
         });
 
         services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
@@ -56,6 +57,8 @@ public static class DependencyInjection
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IEstabelecimentoRepository, EstabelecimentoRepository>();
         services.AddScoped<IProdutoRepository, ProdutoRepository>();
+        services.AddSingleton<IRefreshTokenGenerator, RefreshTokenGenerator>();
+        services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
         return services;
     }

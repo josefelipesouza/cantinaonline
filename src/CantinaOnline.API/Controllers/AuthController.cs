@@ -1,6 +1,8 @@
 using CantinaOnline.Application.Auth;
 using CantinaOnline.Application.Auth.Commands.Login;
+using CantinaOnline.Application.Auth.Commands.Logout;
 using CantinaOnline.Application.Auth.Commands.RegistrarUsuario;
+using CantinaOnline.Application.Auth.Commands.RenovarSessao;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,9 +28,25 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
-    [ProducesResponseType(typeof(TokenDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(SessaoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Login(LoginCommand command, CancellationToken cancellationToken)
         => Ok(await _sender.Send(command, cancellationToken));
+
+    [HttpPost("refresh")]
+    [ProducesResponseType(typeof(SessaoDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Renovar(RenovarSessaoCommand command, CancellationToken cancellationToken)
+        => Ok(await _sender.Send(command, cancellationToken));
+
+    [HttpPost("logout")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Logout(LogoutCommand command, CancellationToken cancellationToken)
+    {
+        await _sender.Send(command, cancellationToken);
+        return NoContent();
+    }
 }

@@ -65,6 +65,15 @@ public class GlobalExceptionHandler : IExceptionHandler
                 };
                 break;    
 
+            case RefreshTokenInvalidoException:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status401Unauthorized,
+                    Title = "Não autorizado",
+                    Detail = "Sessão inválida ou expirada. Faça login novamente."
+                };
+                break;    
+
             case ArgumentException argument:   // regras do domínio
                 problem = new ProblemDetails
                 {

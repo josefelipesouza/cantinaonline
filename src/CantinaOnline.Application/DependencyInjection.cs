@@ -1,3 +1,4 @@
+using CantinaOnline.Application.Auth;
 using CantinaOnline.Application.Behaviors;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +18,9 @@ public static class DependencyInjection
         });
 
         services.AddValidatorsFromAssembly(assembly);
+
+        services.AddSingleton(TimeProvider.System);
+        services.AddScoped<EmissorDeSessao>();
 
         return services;
     }

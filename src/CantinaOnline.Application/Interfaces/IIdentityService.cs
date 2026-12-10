@@ -11,4 +11,7 @@ public interface IIdentityService
     Task<UsuarioAutenticado?> ValidarCredenciaisAsync(
         string email, string senha,
         CancellationToken cancellationToken = default);
+
+    Task<UsuarioAutenticado?> ObterAutenticadoAsync(
+        Guid id, CancellationToken cancellationToken = default);    
 }
