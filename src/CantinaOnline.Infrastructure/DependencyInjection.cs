@@ -28,7 +28,10 @@ public static class DependencyInjection
                 options.Password.RequireNonAlphanumeric = false;
             })
             .AddRoles<IdentityRole<Guid>>()
-            .AddEntityFrameworkStores<AppDbContext>();
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddRoles<IdentityRole<Guid>>()
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddErrorDescriber<IdentityErrorDescriberPtBr>();
 
         // A leitura da chave só acontece no primeiro uso,
         // então ferramentas como o dotnet ef não quebram sem a chave configurada.
