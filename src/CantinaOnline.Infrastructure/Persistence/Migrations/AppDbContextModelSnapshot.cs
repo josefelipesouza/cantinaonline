@@ -84,6 +84,40 @@ namespace CantinaOnline.Infrastructure.Persistence.Migrations
                     b.ToTable("Estabelecimentos", (string)null);
                 });
 
+            modelBuilder.Entity("CantinaOnline.Domain.Entities.OpcionalProduto", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("AtualizadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Gratis")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("ProdutoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProdutoId", "Nome")
+                        .IsUnique();
+
+                    b.ToTable("OpcionaisProduto", (string)null);
+                });
+
             modelBuilder.Entity("CantinaOnline.Domain.Entities.Produto", b =>
                 {
                     b.Property<Guid>("Id")
@@ -440,6 +474,15 @@ namespace CantinaOnline.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CantinaOnline.Domain.Entities.OpcionalProduto", b =>
+                {
+                    b.HasOne("CantinaOnline.Domain.Entities.Produto", null)
+                        .WithMany("Opcionais")
+                        .HasForeignKey("ProdutoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("CantinaOnline.Domain.Entities.Produto", b =>
                 {
                     b.HasOne("CantinaOnline.Domain.Entities.Categoria", null)
@@ -556,6 +599,11 @@ namespace CantinaOnline.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("CantinaOnline.Domain.Entities.Estabelecimento", b =>
                 {
                     b.Navigation("Produtos");
+                });
+
+            modelBuilder.Entity("CantinaOnline.Domain.Entities.Produto", b =>
+                {
+                    b.Navigation("Opcionais");
                 });
 #pragma warning restore 612, 618
         }

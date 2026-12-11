@@ -23,5 +23,12 @@ public class ProdutoConfiguration : IEntityTypeConfiguration<Produto>
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasIndex(p => p.EstabelecimentoId);
+
+        builder.HasMany(p => p.Opcionais)
+            .WithOne()
+            .HasForeignKey(o => o.ProdutoId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Navigation(p => p.Opcionais).UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }

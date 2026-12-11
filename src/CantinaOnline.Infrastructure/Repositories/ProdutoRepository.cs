@@ -39,4 +39,15 @@ public class ProdutoRepository : IProdutoRepository
 
         return (itens, total);
     }
+
+    public Task<Produto?> ObterComOpcionaisAsync(Guid id, CancellationToken cancellationToken = default)
+        => _db.Produtos
+            .Include(p => p.Opcionais)
+            .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+
+    public async Task AdicionarOpcionalAsync(OpcionalProduto opcional, CancellationToken cancellationToken = default)
+        => await _db.OpcionaisProduto.AddAsync(opcional, cancellationToken);
+
+    public void RemoverOpcional(OpcionalProduto opcional)
+        => _db.OpcionaisProduto.Remove(opcional);
 }

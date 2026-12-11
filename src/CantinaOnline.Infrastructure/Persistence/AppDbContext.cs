@@ -16,6 +16,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<Categoria> Categorias => Set<Categoria>();
     public DbSet<Produto> Produtos => Set<Produto>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<OpcionalProduto> OpcionaisProduto => Set<OpcionalProduto>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

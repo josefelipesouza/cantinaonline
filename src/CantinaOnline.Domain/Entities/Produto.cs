@@ -10,6 +10,8 @@ public class Produto : Entity
     public string Descricao { get; private set; } = null!;
     public decimal Preco { get; private set; }
     public bool Disponivel { get; private set; } = true;
+    private readonly List<OpcionalProduto> _opcionais = new();
+    public IReadOnlyCollection<OpcionalProduto> Opcionais => _opcionais;
 
     private Produto() { }
 
@@ -50,4 +52,22 @@ public class Produto : Entity
         Preco = preco;
         MarcarAtualizado();
     }
+
+    public OpcionalProduto AdicionarOpcional(string nome, bool gratis, decimal valor)
+    {
+        var opcional = new OpcionalProduto(Id, nome, gratis, valor);
+        _opcionais.Add(opcional);
+        return opcional;
+    }
+
+    public bool TemOpcionalComNome(string nome, Guid? ignorarId = null)
+    {
+        var normalizado = nome.Trim();
+
+        return _opcionais.Any(o =>
+            o.Id != ignorarId &&
+            string.Equals(o.Nome, normalizado, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public void RemoverOpcional(OpcionalProduto opcional) => _opcionais.Remove(opcional);
 }
