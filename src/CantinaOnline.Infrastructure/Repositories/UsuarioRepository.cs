@@ -19,4 +19,7 @@ public class UsuarioRepository : IUsuarioRepository
 
     public async Task AdicionarAsync(Usuario usuario, CancellationToken cancellationToken = default)
         => await _db.Usuarios.AddAsync(usuario, cancellationToken);
+
+    public Task<Usuario?> ObterPorIdAsync(Guid id, CancellationToken cancellationToken = default)
+        => _db.Usuarios.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);    
 }

@@ -23,4 +23,12 @@ public class Usuario : Entity
         Tipo = tipo;
         Endereco = endereco;
     }
+
+    public void DefinirEndereco(Endereco endereco)
+    {
+        ArgumentNullException.ThrowIfNull(endereco);
+
+        Endereco = endereco;
+        MarcarAtualizado();
+    }
 }
