@@ -2,6 +2,7 @@ using CantinaOnline.Application.Exceptions;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using CantinaOnline.Domain.Common;
 
 namespace CantinaOnline.API.Middleware;
 
@@ -72,7 +73,16 @@ public class GlobalExceptionHandler : IExceptionHandler
                     Title = "Não autorizado",
                     Detail = "Sessão inválida ou expirada. Faça login novamente."
                 };
-                break;    
+                break;
+
+            case RegraDeNegocioException regra:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status409Conflict,
+                    Title = "Operação não permitida",
+                    Detail = regra.Message
+                };
+                break;        
 
             case ArgumentException argument:   // regras do domínio
                 problem = new ProblemDetails

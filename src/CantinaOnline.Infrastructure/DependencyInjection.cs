@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 
 namespace CantinaOnline.Infrastructure;
 
@@ -57,6 +58,18 @@ public static class DependencyInjection
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IEstabelecimentoRepository, EstabelecimentoRepository>();
         services.AddScoped<IProdutoRepository, ProdutoRepository>();
+        services.AddSingleton<IConnectionMultiplexer>(_ =>
+        {
+            var opcoes = ConfigurationOptions.Parse(
+                configuration.GetConnectionString("Redis") ?? "localhost:6379");
+
+            // A API sobe mesmo sem o Redis; só as chamadas do carrinho falham enquanto ele estiver fora
+            opcoes.AbortOnConnectFail = false;
+
+            return ConnectionMultiplexer.Connect(opcoes);
+        });
+        services.AddScoped<ICarrinhoRepository, CarrinhoRepository>();
+        services.AddScoped<ICarrinhoRepository, CarrinhoRepository>();
         services.AddSingleton<IRefreshTokenGenerator, RefreshTokenGenerator>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
