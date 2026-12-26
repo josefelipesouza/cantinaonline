@@ -48,6 +48,14 @@ public class ProdutoRepository : IProdutoRepository
     public async Task AdicionarOpcionalAsync(OpcionalProduto opcional, CancellationToken cancellationToken = default)
         => await _db.OpcionaisProduto.AddAsync(opcional, cancellationToken);
 
+    public async Task<IReadOnlyList<Produto>> ListarPorIdsComOpcionaisAsync(
+        IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default)
+        => await _db.Produtos
+            .AsNoTracking()
+            .Include(p => p.Opcionais)
+            .Where(p => ids.Contains(p.Id))
+            .ToListAsync(cancellationToken);    
+
     public void RemoverOpcional(OpcionalProduto opcional)
         => _db.OpcionaisProduto.Remove(opcional);
 }

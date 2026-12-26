@@ -1,6 +1,7 @@
 using CantinaOnline.Application.Auth;
 using CantinaOnline.Application.Behaviors;
 using FluentValidation;
+using CantinaOnline.Application.Carrinhos;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CantinaOnline.Application;
@@ -21,6 +22,7 @@ public static class DependencyInjection
 
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<EmissorDeSessao>();
+        services.AddScoped<MontadorDeCarrinho>();
 
         return services;
     }

@@ -13,6 +13,9 @@ public interface IProdutoRepository
         CancellationToken cancellationToken = default);
 
     Task AdicionarOpcionalAsync(OpcionalProduto opcional, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Produto>> ListarPorIdsComOpcionaisAsync(
+        IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default);
     
     void RemoverOpcional(OpcionalProduto opcional);
 }
